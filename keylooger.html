@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Key Logger</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-image: url('keylogger.jpeg');
+     background-size: cover;     
+     background-position: center; 
+     background-repeat: no-repeat;
+      
+    }
+
+    .container {
+      background: rgb(151, 229, 229);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+      height: 20vh;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #2c3e50;
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .output {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #34495e;
+      font-weight: bold;
+    }
+
+    .back{
+      background-color: purple;
+      color:black;
+      margin-right: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Key Logger ⌨️</h2>
+    <input type="text" id="keyInput" placeholder="Type something...">
+    <div class="output" id="output">Press any key...</div>
+      <a href="index.html"><button class="back">back</button></a>
+  </div>
+
+  <script>
+    const input = document.getElementById("keyInput");
+    const output = document.getElementById("output");
+
+    input.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        output.textContent = "You pressed Enter!";
+      } else {
+        output.textContent = "Last key pressed: " + event.key;
+      }
+    });
+  </script>
+</body>
+</html>

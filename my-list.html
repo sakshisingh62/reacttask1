@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My List</title>
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-image: url('todo.jpeg');
+  background-size: cover;     
+  background-position: center; 
+  background-repeat: no-repeat; 
+}
+
+.container {
+  background-image: url('trans.png');
+  background-repeat: no-repeat;    /* repeat nahi karega */
+  background-position: center;     /* center me show hoga */
+  background-size: contain;        /* container me fit ho jayega */
+  background-color: transparent;   /* container ka color transparent */
+  padding: 20px;
+  height:20vh;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  width: 450px;
+  text-align: center;
+  z-index: 1px;
+  border-radius: 2px solid black;
+}
+
+
+h2 {
+  margin-bottom: 15px;
+  color:black;
+}
+
+input {
+  padding: 10px;
+  width: 65%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+button {
+  padding: 10px 15px;
+  margin-left: 5px;
+  border: none;
+  border-radius: 8px;
+  background-color:pink;
+  color:black;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #2980b9;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 15px;
+  text-align: left;
+}
+
+li {
+  background: #ecf0f1;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.remove-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  background: #c0392b;
+}
+
+.back{
+      background-color: purple;
+      color:black;
+      margin-right: 0;
+    }
+
+  </style>
+</head>
+<body>
+    <div class="image">
+   
+  <div class="container">
+   <h2>My Task List 📝  &#128464; &#10069;</h2>
+    <input type="text" id="itemInput" placeholder="Enter item...">
+    <button id="addBtn">Add Item</button>
+    <ul id="myList"></ul>
+     <a href="index.html"><button class="back">back</button></a>
+  </div>
+  
+  </div>
+
+ 
+</body>
+<script>
+  
+function addItem() {
+  let input = document.getElementById("itemInput");
+  let text = input.value.trim();
+
+  if (text === "") {
+    alert("Please enter something!");
+    return;
+  }
+
+  let li = document.createElement("li");
+  li.innerHTML = `${text} <button class="remove-btn" onclick="removeItem(this)">Remove</button>`;
+
+  document.getElementById("myList").appendChild(li);
+  input.value = "";
+}
+
+function removeItem(button) {
+  button.parentElement.remove();
+}
+document.getElementById("addBtn").addEventListener("click", addItem);
+
+document.getElementById("itemInput").addEventListener("keypress", function(e) {
+  if (e.key === "Enter") {
+    addItem();
+  }
+});
+
+</script>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Grade Calculator</title>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f9ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-image: url('image1.jpeg');
+     background-size: cover;     
+     background-position: center; 
+     background-repeat: no-repeat;
+      
+
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow:teal;
+      width: 350px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #0d9488;
+      margin-bottom: 20px;
+    }
+
+   
+    .inputs input {
+      width: 80%;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #0d9488;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #0f766e;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #334155;
+    }
+
+   .back{
+      background-color: purple;
+      color:black;
+      margin-right: 0;
+    }
+</style>
+</head>
+<body>
+
+  <!-- <img src="image1.jpeg" href="image1"> -->
+  <div class="container">
+    <h1>🎓 Student Grade Calculator</h1>
+
+    <div class="inputs">
+      <input type="number" id="mark1" placeholder="Enter Marks  of maths">
+      <input type="number" id="mark2" placeholder="Enter Marks of science">
+      <input type="number" id="mark3" placeholder="Enter Marks of gk">
+      <input type="number" id="mark4" placeholder="Enter Marks of sst">
+      <input type="number" id="mark5" placeholder="Enter Marks of computer">
+    </div>
+
+    <button onclick="calculateGrade()">Calculate Grade</button>
+      <a href="index.html"><button class="back">back</button></a>
+
+    <p id="result">Result will appear here...</p>
+  </div>
+<script>
+function calculateGrade() {
+  let marks = [];
+  for (let i = 1; i <= 5; i++) {
+    let value = parseFloat(document.getElementById(`mark${i}`).value) || 0;
+    marks.push(value);
+  }
+
+  let total = marks.reduce((sum, val) => sum + val, 0);
+  let average = total / marks.length;
+
+  let grade = "";
+  if (average >= 90) grade = "A";
+  else if (average >= 75) grade = "B";
+  else if (average >= 50) grade = "C";
+  else grade = "F";
+
+  document.getElementById("result").innerHTML = 
+    `Average: ${average.toFixed(2)} → Grade: <span style="color:#0d9488">${grade}</span>`;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Manager</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #89f7fe,teal);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-image: url('1.jpeg');
+     background-size: cover;     
+     background-position: center; 
+     background-repeat: no-repeat;
+      
+      
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(22, 21, 21, 0.2);
+      width: 400px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .container:hover {
+      transform: scale(1.02);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    button {
+      background: teal;
+      border: none;
+      padding: 12px 20px;
+      margin: 10px;
+      border-radius: 8px;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    button:hover {
+      background:teal;
+      transform: scale(1.05);
+    }
+
+    #output {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      min-height: 60px;
+      text-align: left;
+      color: #34495e;
+      font-weight: 500;
+    }
+    .back{
+      background-color: purple;
+      color:black;
+      margin-right: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>👨‍💼 Employee Manager</h1>
+    <button onclick="showNames()">Show Names</button>
+    <button onclick="filterSalary()">Filter Salary > 40,000</button>
+    <button onclick="totalSalary()">Total Salary Expense</button>
+
+    <div id="output">Result will appear here...</div>
+     <a href="index.html"><button class="back">back</button></a>
+  </div>
+
+  <script>
+    // Predefined Employee Array
+    const employees = [
+      { name: "Sakshi", age: 22, salary: 50000 },
+      { name: "Aman", age: 25, salary: 35000 },
+      { name: "Neha", age: 28, salary: 60000 },
+      { name: "Rahul", age: 30, salary: 45000 }
+    ];
+
+    // Show Names (map + arrow function + destructuring)
+    const showNames = () => {
+      const names = employees.map(({ name }) => name);
+      document.getElementById("output").innerHTML = 
+        `<b>Employee Names:</b><br> ${names.join(", ")}`;
+    };
+
+    // Filter Salary > 40000 (filter + arrow function)
+    const filterSalary = () => {
+      const richEmployees = employees.filter(e => e.salary > 40000);
+      let result = richEmployees.map(({ name, salary }) => `${name} → ₹${salary}`);
+      document.getElementById("output").innerHTML = 
+        `<b>Employees with Salary > 40,000:</b><br> ${result.join("<br>")}`;
+    };
+
+    // Total Salary Expense (reduce)
+    const totalSalary = () => {
+      const total = employees.reduce((sum, e) => sum + e.salary, 0);
+      document.getElementById("output").innerHTML = 
+        `<b>Total Salary Expense:</b> ₹${total}`;
+    };
+  </script>
+</body>
+</html>

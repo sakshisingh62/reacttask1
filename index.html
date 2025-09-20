@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Homepage</title>
+  <link rel="icon" href="icon.jpeg" type="image/svg+xml">
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+      color: #333;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: white;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .nav-link {
+      color: #333;
+      padding: 15px 25px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      color: #444;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      background: #6a82fb;
+      color: white;
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+    }
+
+    main h2 {
+      font-size: 2rem;
+      color: white;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 15px 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    footer {
+      background: rgba(255, 255, 255, 0.2);
+      text-align: center;
+      padding: 15px;
+      color: white;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🌟 Welcome to My Interactive Homepage 🌟</h1>
+    <nav>
+      <a href="Gcalculator.html" class="nav-link" style="background-color:green">Grade Calculator</a>
+      <a href="EmplayManager.html" class="nav-link" style="background-color:rgb(135, 135, 85)">Employee Manager</a>
+      <a href="fetchuser.html" class="nav-link" style="background-color:palevioletred">Fetch Users & Change Text & Style</a>
+      <a href="my-list.html" class="nav-link" style="background-color:blueviolet">My List</a>
+      <a href="keylooger.html" class="nav-link" style="background-color:brown">Key Logger</a>
+      <a href="imagegallery.html" class="nav-link" style="background-color:rebeccapurple">Image Gallery</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>✨ Select an option from the navigation above ✨</h2>
+  </main>
+
+  <footer>
+    &copy; 2025 My Interactive Dashboard. All rights reserved.
+  </footer>
+</body>
+
+</html>
